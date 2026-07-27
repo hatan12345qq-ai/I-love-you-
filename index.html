@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Love You</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      width: 100vw;
+      background-color: #050510;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* --- HIỆU ỨNG ĐÊM & ĐOM ĐÓM --- */
+    .night {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      z-index: 0;
+    }
+
+    .fireflies {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .firefly {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffd700;
+      box-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00;
+      animation: float 4s infinite ease-in-out alternate;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.3; }
+      100% { transform: translateY(-30px) scale(1.2); opacity: 1; }
+    }
+
+    /* --- HOA MỌC LÊN --- */
+    .flower-container {
+      position: absolute;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 2;
+    }
+
+    .flower-group {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      transform-origin: bottom center;
+      animation: growUp 2.5s ease-out forwards;
+    }
+
+    @keyframes growUp {
+      0% { transform: scale(0) translateY(200px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .stem {
+      width: 8px;
+      background: linear-gradient(to top, #134e13, #2e8b57);
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .stem-1 { height: 180px; }
+    .stem-2 { height: 230px; }
+    .stem-3 { height: 190px; }
+
+    /* Lá cây */
+    .leaf {
+      position: absolute;
+      width: 30px;
+      height: 15px;
+      background: #2e8b57;
+      border-radius: 30px 0;
+    }
+    .leaf.left { left: -25px; transform: rotate(-30px); }
+    .leaf.right { right: -25px; transform: scaleX(-1) rotate(-30px); }
+
+    /* Bông hoa */
+    .flower {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 80px;
+    }
+
+    .petal {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #ff4d4d, #dc143c);
+      border-radius: 50% 50% 0 50%;
+      box-shadow: 0 0 10px rgba(220, 20, 60, 0.5);
+    }
+    .petal-1 { transform: rotate(0deg) translate(0, -15px); }
+    .petal-2 { transform: rotate(90deg) translate(0, -15px); }
+    .petal-3 { transform: rotate(180deg) translate(0, -15px); }
+    .petal-4 { transform: rotate(270deg) translate(0, -15px); }
+
+    .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 25px;
+      height: 25px;
+      background: #ffcc00;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #ffcc00;
+      z-index: 5;
+    }
+
+    /* --- BAO THƯ & LƯỢT MỞ --- */
+    .text {
+      position: relative;
+      z-index: 10;
+      margin-bottom: 40px;
+    }
+
+    .wrapper {
+      height: 180px;
+      width: 280px;
+      background-color: #f2acb9;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .lid {
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      top: 0;
+      left: 0;
+      border-right: 140px solid transparent;
+      border-bottom: 90px solid transparent;
+      border-left: 140px solid transparent;
+      transform-origin: top;
+      transition: transform 0.4s linear;
+    }
+
+    .lid.one {
+      border-top: 90px solid #f0788c;
+      transform: rotateX(0deg);
+      z-index: 3;
+    }
+
+    .lid.two {
+      border-top: 90px solid #d65c70;
+      transform: rotateX(90deg);
+      z-index: 1;
+    }
+
+    .envelope {
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      top: 0;
+      left: 0;
+      border-top: 90px solid transparent;
+      border-right: 140px solid #f48b9c;
+      border-bottom: 90px solid #e27385;
+      border-left: 140px solid #e0687b;
+      z-index: 3;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .letter {
+      position: absolute;
+      top: 0;
+      width: 85%;
+      height: 80%;
+      background-color: #ffffff;
+      border-radius: 10px;
+      z-index: 2;
+      transition: transform 0.5s ease 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #e6005c;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Trạng thái mở */
+    .wrapper.open .lid.one {
+      transform: rotateX(90deg);
+      transition-delay: 0s;
+    }
+
+    .wrapper.open .lid.two {
+      transform: rotateX(180deg);
+      transition-delay: 0.2s;
+    }
+
+    .wrapper.open .letter {
+      transform: translateY(-90px);
+      z-index: 4;
+    }
+
+    /* NÚT BẤM */
+    .buttons {
+      position: relative;
+      z-index: 20;
+    }
+
+    button {
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ff758f;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nền đêm -->
+  <div class="night"></div>
+
+  <!-- Đom đóm phát sáng -->
+  <div class="fireflies">
+    <div class="firefly" style="top: 20%; left: 30%; width: 6px; height: 6px; animation-delay: 0s;"></div>
+    <div class="firefly" style="top: 35%; left: 70%; width: 8px; height: 8px; animation-delay: 1s;"></div>
+    <div class="firefly" style="top: 15%; left: 80%; width: 5px; height: 5px; animation-delay: 1.5s;"></div>
+    <div class="firefly" style="top: 40%; left: 20%; width: 7px; height: 7px; animation-delay: 2s;"></div>
+  </div>
+
+  <!-- Bức thư -->
+  <div class="text">
+    <div class="wrapper">
+      <div class="lid one"></div>
+      <div class="lid two"></div>
+      <div class="envelope"></div>
+      <div class="letter">
+        <p>I love you ❤️</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút bấm -->
+  <div class="buttons">
+    <button id="openBtn">Open</button>
+    <button id="closeBtn" style="display: none;">Close</button>
+  </div>
+
+  <!-- Cụm 3 Bông Hoa mọc từ bên dưới -->
+  <div class="flower-container">
+    <div class="flower-group">
+      <!-- Cây 1 -->
+      <div class="stem stem-1">
+        <div class="leaf left" style="top: 40px;"></div>
+        <div class="leaf right" style="top: 90px;"></div>
+        <div class="flower">
+          <div class="petal petal-1"></div>
+          <div class="petal petal-2"></div>
+          <div class="petal petal-3"></div>
+          <div class="petal petal-4"></div>
+          <div class="center"></div>
+        </div>
+      </div>
+
+      <!-- Cây 2 (Ở giữa, cao nhất) -->
+      <div class="stem stem-2">
+        <div class="leaf left" style="top: 60px;"></div>
+        <div class="leaf right" style="top: 120px;"></div>
+        <div class="flower">
+          <div class="petal petal-1"></div>
+          <div class="petal petal-2"></div>
+          <div class="petal petal-3"></div>
+          <div class="petal petal-4"></div>
+          <div class="center"></div>
+        </div>
+      </div>
+
+      <!-- Cây 3 -->
+      <div class="stem stem-3">
+        <div class="leaf left" style="top: 50px;"></div>
+        <div class="leaf right" style="top: 100px;"></div>
+        <div class="flower">
+          <div class="petal petal-1"></div>
+          <div class="petal petal-2"></div>
+          <div class="petal petal-3"></div>
+          <div class="petal petal-4"></div>
+          <div class="center"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const wrapper = document.querySelector('.wrapper');
+    const openBtn = document.getElementById('openBtn');
+    const closeBtn = document.getElementById('closeBtn');
+
+    openBtn.addEventListener('click', () => {
+      wrapper.classList.add('open');
+      openBtn.style.display = 'none';
+      closeBtn.style.display = 'inline-block';
+    });
+
+    closeBtn.addEventListener('click', () => {
+      wrapper.classList.remove('open');
+      closeBtn.style.display = 'none';
+      openBtn.style.display = 'inline-block';
+    });
+  </script>
+</body>
+</html>
+# I-love-you-
